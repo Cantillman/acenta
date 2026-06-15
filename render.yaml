@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: novamart-e-ticaret
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: IYZICO_BASE_URL
+        value: https://sandbox-api.iyzipay.com
+      - key: IYZICO_API_KEY
+        sync: false
+      - key: IYZICO_SECRET_KEY
+        sync: false
+      - key: DEFAULT_IDENTITY_NUMBER
+        value: "11111111111"

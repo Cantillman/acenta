@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaMart | Kapsamlı E-Ticaret Sitesi</title>
+    <meta
+      name="description"
+      content="NovaMart kapsamlı e-ticaret demo sitesi: filtreli katalog, sepet, kupon, ödeme ve sipariş akışı."
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="announcement">
+        <span id="announcementText">15 Haziran kampanyası: 1.500 TL ve üzeri alışverişte ücretsiz teslimat</span>
+        <button class="link-button" id="announcementButton" data-open-checkout>Hızlı ödeme</button>
+      </div>
+
+      <header class="site-header" aria-label="Ana gezinme">
+        <a class="brand" href="#catalog" aria-label="NovaMart ana sayfa">
+          <span class="brand-mark" id="brandMark">N</span>
+          <span id="brandName">NovaMart</span>
+        </a>
+
+        <label class="search-box" aria-label="Ürün ara">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m21 21-4.2-4.2m1.2-5.1a6.3 6.3 0 1 1-12.6 0 6.3 6.3 0 0 1 12.6 0Z" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Kulaklık, sandalye, çanta ara" autocomplete="off" />
+        </label>
+
+        <nav class="nav-links" aria-label="Kategoriler">
+          <a href="#catalog" data-nav-category="all">Tüm ürünler</a>
+          <a href="#catalog" data-nav-category="Teknoloji">Teknoloji</a>
+          <a href="#catalog" data-nav-category="Ev Yaşam">Ev Yaşam</a>
+          <a href="#catalog" data-nav-category="Moda">Moda</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" id="accountButton" type="button" aria-label="Hesap girişi">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <path d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" />
+            </svg>
+          </button>
+          <button class="icon-button" id="wishlistButton" type="button" aria-label="Favorileri göster">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20.8 5.5a5.4 5.4 0 0 0-7.7 0L12 6.6l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.7Z" />
+            </svg>
+            <span id="wishlistCount">0</span>
+          </button>
+          <button class="icon-button" id="cartButton" type="button" aria-label="Sepeti aç">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6.4 6h15l-1.7 8.4a2 2 0 0 1-2 1.6H8.2a2 2 0 0 1-2-1.6L4.8 3H2" />
+              <path d="M8 21a1.2 1.2 0 1 0 0-2.4A1.2 1.2 0 0 0 8 21ZM18 21a1.2 1.2 0 1 0 0-2.4A1.2 1.2 0 0 0 18 21Z" />
+            </svg>
+            <span id="cartCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="commerce-board" aria-label="Mağaza kontrol paneli">
+          <aside class="filter-panel" aria-label="Filtreler">
+            <div class="panel-heading">
+              <span>Katalog</span>
+              <button class="link-button" id="clearFilters" type="button">Temizle</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="categorySelect">Kategori</label>
+              <select id="categorySelect">
+                <option value="all">Tüm kategoriler</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">Sıralama</label>
+              <select id="sortSelect">
+                <option value="popular">Popülerlik</option>
+                <option value="priceAsc">Fiyat artan</option>
+                <option value="priceDesc">Fiyat azalan</option>
+                <option value="rating">En yüksek puan</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="range-head">
+                <label for="priceRange">Maksimum fiyat</label>
+                <span id="priceValue">50.000 TL</span>
+              </div>
+              <input id="priceRange" type="range" min="500" max="50000" step="500" value="50000" />
+            </div>
+
+            <fieldset class="filter-group fieldset">
+              <legend>Teslimat</legend>
+              <label class="check-row">
+                <input id="fastDelivery" type="checkbox" />
+                <span>24 saatte kargo</span>
+              </label>
+              <label class="check-row">
+                <input id="discountOnly" type="checkbox" />
+                <span>İndirimli ürünler</span>
+              </label>
+            </fieldset>
+
+            <div class="store-metrics" aria-label="Mağaza metrikleri">
+              <div>
+                <strong id="storeScoreValue">4.8</strong>
+                <span id="storeScoreLabel">Mağaza puanı</span>
+              </div>
+              <div>
+                <strong id="storeResponseValue">18 dk</strong>
+                <span id="storeResponseLabel">Ortalama yanıt</span>
+              </div>
+              <div>
+                <strong id="storeShippingValue">98%</strong>
+                <span id="storeShippingLabel">Zamanında kargo</span>
+              </div>
+            </div>
+          </aside>
+
+          <section class="catalog-area" id="catalog">
+            <div class="catalog-toolbar">
+              <div>
+                <p class="eyebrow" id="heroEyebrow">Canlı mağaza vitrini</p>
+                <h1 id="heroTitle">Aradığın ürünü bul, sepete ekle, ödemeyi tamamla.</h1>
+              </div>
+              <div class="toolbar-actions">
+                <button class="secondary-button" id="dealsButton" type="button">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7" />
+                    <path d="M2 7h20v5H2zM12 22V7M12 7H7.5A2.5 2.5 0 1 1 10 4.5C10 7 12 7 12 7ZM12 7h4.5A2.5 2.5 0 1 0 14 4.5C14 7 12 7 12 7Z" />
+                  </svg>
+                  Fırsatlar
+                </button>
+                <button class="primary-button" type="button" data-open-checkout>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Ödeme
+                </button>
+              </div>
+            </div>
+
+            <div class="category-pills" id="categoryPills" aria-label="Hızlı kategoriler"></div>
+
+            <section class="latest-products" aria-label="En güncel ürünler">
+              <div class="latest-label">
+                <span id="latestTitle">En güncel ürünler</span>
+              </div>
+              <div class="latest-marquee">
+                <div class="latest-track" id="latestTicker"></div>
+              </div>
+            </section>
+
+            <div class="featured-strip">
+              <article class="daily-deal">
+                <div class="daily-deal-media" id="dailyDealMedia"></div>
+                <div>
+                  <p class="eyebrow" id="dailyDealEyebrow">Günlük teklif</p>
+                  <h2 id="dailyDealTitle">Pulse Pro kulaklıkta %22 indirim</h2>
+                  <p id="dailyDealText">Aktif gürültü engelleme, 42 saat pil ve aynı gün kargo.</p>
+                  <button class="text-action" type="button" data-add-featured="p1">Sepete ekle</button>
+                </div>
+              </article>
+              <div class="mini-benefits" aria-label="Mağaza avantajları">
+                <div>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
+                    <path d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                  </svg>
+                  <span id="benefitDelivery">Aynı gün teslimat</span>
+                </div>
+                <div>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" />
+                    <path d="m9 12 2 2 4-5" />
+                  </svg>
+                  <span id="benefitPayment">Güvenli ödeme</span>
+                </div>
+                <div>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 12a9 9 0 1 0 3-6.7" />
+                    <path d="M3 4v6h6" />
+                  </svg>
+                  <span id="benefitReturn">30 gün iade</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Ürünler</p>
+                <h2 id="resultTitle">Tüm ürünler</h2>
+              </div>
+              <span id="resultCount">0 ürün</span>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+          </section>
+        </section>
+
+        <section class="operations-band" aria-label="Sipariş operasyonları">
+          <div>
+            <p class="eyebrow" id="operationsEyebrow">Satıcı paneli özeti</p>
+            <h2 id="operationsTitle">Stok, kampanya ve teslimat performansı tek ekranda.</h2>
+          </div>
+          <div class="operations-grid">
+            <div>
+              <strong id="todayOrdersValue">126</strong>
+              <span id="todayOrdersLabel">Bugünkü sipariş</span>
+            </div>
+            <div>
+              <strong id="preparingPackagesValue">32</strong>
+              <span id="preparingPackagesLabel">Hazırlanan paket</span>
+            </div>
+            <div>
+              <strong id="lowStockAlertsValue">7</strong>
+              <span id="lowStockAlertsLabel">Düşük stok uyarısı</span>
+            </div>
+            <div>
+              <strong id="campaignConversionValue">14.8%</strong>
+              <span id="campaignConversionLabel">Kampanya dönüşümü</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="support-band" aria-label="Müşteri hizmetleri">
+          <div class="support-copy">
+            <p class="eyebrow" id="supportEyebrow">Müşteri deneyimi</p>
+            <h2 id="supportTitle">Canlı destek, kolay iade ve takip numarası hazır.</h2>
+            <p id="supportText">
+              Demo akışında sipariş tamamlandığında müşteriye tahmini teslimat, ödeme özeti ve destek kanalı tek
+              ekranda sunulur.
+            </p>
+          </div>
+          <div class="support-steps">
+            <div><span>1</span>Sepete ekle</div>
+            <div><span>2</span>Adres ve ödeme</div>
+            <div><span>3</span>Sipariş takibi</div>
+          </div>
+        </section>
+
+        <section class="account-band hidden" id="accountPanel" aria-label="Kullanıcı hesabı">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Hesabım</p>
+              <h2 id="accountTitle">Müşteri hesabı</h2>
+            </div>
+            <button class="secondary-button" id="logoutButton" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <path d="m16 17 5-5-5-5M21 12H9" />
+              </svg>
+              Çıkış
+            </button>
+          </div>
+          <div class="account-grid">
+            <div class="account-card">
+              <span>Üyelik durumu</span>
+              <strong id="accountStatus">Aktif</strong>
+              <p id="accountEmail">musteri@novamart.test</p>
+            </div>
+            <div class="account-card">
+              <span>Favoriler</span>
+              <strong id="accountWishlist">0</strong>
+              <p>Kaydedilen ürün</p>
+            </div>
+            <div class="account-card">
+              <span>Siparişler</span>
+              <strong id="accountOrderCount">0</strong>
+              <p>Tarayıcıda saklanan demo kayıt</p>
+            </div>
+          </div>
+          <div class="customer-orders">
+            <h3>Sipariş geçmişi</h3>
+            <div id="customerOrders"></div>
+          </div>
+        </section>
+
+        <section class="admin-panel hidden" id="adminPanel" aria-label="Yönetim paneli">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Yönetim paneli</p>
+              <h2>Ürün, stok ve sipariş yönetimi</h2>
+            </div>
+            <button class="secondary-button" id="adminLogoutButton" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <path d="m16 17 5-5-5-5M21 12H9" />
+              </svg>
+              Çıkış
+            </button>
+          </div>
+
+          <div class="admin-metrics" id="adminMetrics"></div>
+
+          <form class="settings-form" id="settingsForm">
+            <div class="table-head">
+              <div>
+                <h3>Site ayarları</h3>
+                <p>Vitrin metinleri, kampanya, kargo, kupon ve mağaza metriklerini buradan yönet.</p>
+              </div>
+              <button class="link-button" id="resetSettingsButton" type="button">Ayarları sıfırla</button>
+            </div>
+
+            <div class="settings-grid">
+              <label>
+                Mağaza adı
+                <input name="brandName" required />
+              </label>
+              <label>
+                Logo harfi
+                <input name="brandInitial" maxlength="2" required />
+              </label>
+              <label>
+                Ana renk
+                <input name="primaryColor" type="color" />
+              </label>
+              <label>
+                Vurgu rengi
+                <input name="accentColor" type="color" />
+              </label>
+              <label class="wide">
+                Duyuru bandı
+                <input name="announcementText" required />
+              </label>
+              <label>
+                Duyuru butonu
+                <input name="announcementButton" required />
+              </label>
+              <label>
+                Arama placeholder
+                <input name="searchPlaceholder" required />
+              </label>
+              <label>
+                Ana etiket
+                <input name="heroEyebrow" required />
+              </label>
+              <label class="wide">
+                Ana başlık
+                <textarea name="heroTitle" required></textarea>
+              </label>
+              <label>
+                Güncel ürün bandı başlığı
+                <input name="latestTitle" required />
+              </label>
+              <label>
+                Günlük teklif ürünü
+                <select name="dailyDealProductId" id="dailyDealProductSelect"></select>
+              </label>
+              <label>
+                Günlük teklif etiketi
+                <input name="dailyDealEyebrow" required />
+              </label>
+              <label>
+                Günlük teklif başlığı
+                <input name="dailyDealTitle" required />
+              </label>
+              <label class="wide">
+                Günlük teklif açıklaması
+                <textarea name="dailyDealText" required></textarea>
+              </label>
+              <label>
+                Ücretsiz kargo eşiği
+                <input name="shippingThreshold" type="number" min="0" required />
+              </label>
+              <label>
+                Kargo ücreti
+                <input name="shippingFee" type="number" min="0" required />
+              </label>
+              <label>
+                Kupon kodu
+                <input name="couponCode" required />
+              </label>
+              <label>
+                Kupon indirimi %
+                <input name="couponDiscount" type="number" min="0" max="90" required />
+              </label>
+              <label>
+                Mağaza puanı
+                <input name="storeScore" required />
+              </label>
+              <label>
+                Ortalama yanıt
+                <input name="storeResponse" required />
+              </label>
+              <label>
+                Zamanında kargo
+                <input name="storeShipping" required />
+              </label>
+              <label>
+                Avantaj 1
+                <input name="benefitDelivery" required />
+              </label>
+              <label>
+                Avantaj 2
+                <input name="benefitPayment" required />
+              </label>
+              <label>
+                Avantaj 3
+                <input name="benefitReturn" required />
+              </label>
+              <label>
+                Operasyon etiketi
+                <input name="operationsEyebrow" required />
+              </label>
+              <label class="wide">
+                Operasyon başlığı
+                <textarea name="operationsTitle" required></textarea>
+              </label>
+              <label>
+                Bugünkü sipariş
+                <input name="todayOrders" required />
+              </label>
+              <label>
+                Hazırlanan paket
+                <input name="preparingPackages" required />
+              </label>
+              <label>
+                Düşük stok uyarısı
+                <input name="lowStockAlerts" required />
+              </label>
+              <label>
+                Kampanya dönüşümü
+                <input name="campaignConversion" required />
+              </label>
+              <label>
+                Destek etiketi
+                <input name="supportEyebrow" required />
+              </label>
+              <label class="wide">
+                Destek başlığı
+                <textarea name="supportTitle" required></textarea>
+              </label>
+              <label class="wide">
+                Destek açıklaması
+                <textarea name="supportText" required></textarea>
+              </label>
+            </div>
+
+            <button class="primary-button full" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Site ayarlarını kaydet
+            </button>
+          </form>
+
+          <div class="admin-workspace">
+            <form class="admin-form" id="productForm">
+              <h3>Yeni ürün ekle</h3>
+              <label>
+                Ürün adı
+                <input name="name" required placeholder="Örn. Nova Air Fryer" />
+              </label>
+              <label>
+                Kategori
+                <input name="category" required placeholder="Mutfak" />
+              </label>
+              <label>
+                Fiyat
+                <input name="price" required min="1" type="number" placeholder="3490" />
+              </label>
+              <label>
+                Stok
+                <input name="stock" required min="0" type="number" placeholder="20" />
+              </label>
+              <label class="wide">
+                Cihazdan fotoğraf veya video
+                <input name="mediaFile" id="mediaFile" type="file" accept="image/*,video/*" />
+                <span class="field-hint">PC, telefon veya tablette galeri/kamera dosyası seçebilirsin.</span>
+              </label>
+              <label class="wide">
+                Medya adresi
+                <input name="image" placeholder="Fotoğraf veya video URL'si" />
+                <span class="field-hint">Büyük videolar için dosya yerine URL kullanmak daha sağlıklıdır.</span>
+              </label>
+              <label class="wide">
+                Açıklama
+                <textarea name="description" required placeholder="Kısa ürün açıklaması"></textarea>
+              </label>
+              <button class="primary-button full" type="submit">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Ürün ekle
+              </button>
+            </form>
+
+            <div class="admin-table-card">
+              <div class="table-head">
+                <h3>Ürün yönetimi</h3>
+                <button class="link-button" id="resetProductsButton" type="button">Demo ürünleri sıfırla</button>
+              </div>
+              <div class="admin-table" id="adminProducts"></div>
+            </div>
+          </div>
+
+          <div class="admin-table-card">
+            <h3>Siparişler</h3>
+            <div class="admin-table" id="adminOrders"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Sepet">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Alışveriş sepeti</p>
+            <h2>Sepetin</h2>
+          </div>
+          <button class="icon-button plain" id="closeCart" type="button" aria-label="Sepeti kapat">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="coupon-row">
+          <input id="couponInput" type="text" placeholder="Kupon kodu: HOSGELDIN10" />
+          <button class="secondary-button" id="applyCoupon" type="button">Uygula</button>
+        </div>
+        <p class="coupon-message" id="couponMessage"></p>
+
+        <div class="cart-summary">
+          <div><span>Ara toplam</span><strong id="subtotal">0 TL</strong></div>
+          <div><span>İndirim</span><strong id="discount">0 TL</strong></div>
+          <div><span>Kargo</span><strong id="shipping">0 TL</strong></div>
+          <div class="total"><span>Toplam</span><strong id="total">0 TL</strong></div>
+        </div>
+
+        <button class="primary-button full" type="button" data-open-checkout>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          Ödeme adımına geç
+        </button>
+      </div>
+    </aside>
+
+    <dialog class="quick-view" id="quickView">
+      <div class="modal-layout">
+        <button class="icon-button plain close-modal" id="closeQuickView" type="button" aria-label="Pencereyi kapat">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="quick-media" id="quickMedia"></div>
+        <div class="modal-content">
+          <p class="eyebrow" id="quickCategory"></p>
+          <h2 id="quickTitle"></h2>
+          <p id="quickDescription"></p>
+          <div class="rating-row" id="quickRating"></div>
+          <div class="quick-features" id="quickFeatures" aria-label="Ürün özellikleri"></div>
+          <div class="price-row">
+            <strong id="quickPrice"></strong>
+            <span id="quickOldPrice"></span>
+          </div>
+          <div class="color-row" id="quickColors"></div>
+          <button class="primary-button full" id="quickAdd" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Sepete ekle
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="auth-modal" id="authModal">
+      <form class="auth-layout" method="dialog" id="authForm">
+        <button class="icon-button plain close-modal" id="closeAuth" type="button" aria-label="Giriş penceresini kapat">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="auth-copy">
+          <p class="eyebrow">Giriş</p>
+          <h2>Müşteri veya admin hesabına geç.</h2>
+          <p>Demo hesaplarla sepet, sipariş geçmişi ve yönetim paneli akışını deneyebilirsin.</p>
+          <div class="demo-logins">
+            <button class="secondary-button" type="button" data-demo-login="customer">Müşteri demo</button>
+            <button class="secondary-button" type="button" data-demo-login="admin">Admin demo</button>
+          </div>
+        </div>
+
+        <div class="auth-fields">
+          <label>
+            E-posta
+            <input name="email" type="email" required placeholder="admin@novamart.test" />
+          </label>
+          <label>
+            Şifre
+            <input name="password" type="password" required placeholder="admin123" />
+          </label>
+          <button class="primary-button full" type="submit" value="login">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <path d="m10 17 5-5-5-5M15 12H3" />
+            </svg>
+            Giriş yap
+          </button>
+          <p class="auth-message" id="authMessage"></p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="checkout-modal" id="checkoutModal">
+      <form class="checkout-layout" method="dialog" id="checkoutForm">
+        <button class="icon-button plain close-modal" id="closeCheckout" type="button" aria-label="Ödeme penceresini kapat">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="checkout-main">
+          <p class="eyebrow">Güvenli ödeme</p>
+          <h2>Adres ve teslimat bilgileri</h2>
+          <div class="form-grid">
+            <label>
+              Ad soyad
+              <input required name="name" placeholder="Örnek Müşteri" />
+            </label>
+            <label>
+              Telefon
+              <input required name="phone" placeholder="05xx xxx xx xx" />
+            </label>
+            <label>
+              E-posta
+              <input required name="email" type="email" placeholder="ornek@eposta.com" />
+            </label>
+            <label class="wide">
+              Adres
+              <textarea required name="address" placeholder="Mahalle, sokak, bina ve daire bilgisi"></textarea>
+            </label>
+            <label>
+              Şehir
+              <input required name="city" placeholder="İstanbul" />
+            </label>
+            <label>
+              Posta kodu
+              <input name="zipCode" placeholder="34000" />
+            </label>
+            <label>
+              Teslimat
+              <select name="delivery">
+                <option>Aynı gün teslimat</option>
+                <option>Standart kargo</option>
+                <option>Mağazadan teslim</option>
+              </select>
+            </label>
+            <label>
+              Ödeme
+              <select name="payment">
+                <option value="credit_card">Kredi kartı</option>
+                <option value="bank_transfer">Havale/EFT</option>
+                <option value="cash_on_delivery">Kapıda ödeme</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <aside class="checkout-summary">
+          <h3>Sipariş özeti</h3>
+          <div id="checkoutItems"></div>
+          <div class="cart-summary compact">
+            <div><span>Ara toplam</span><strong id="checkoutSubtotal">0 TL</strong></div>
+            <div><span>İndirim</span><strong id="checkoutDiscount">0 TL</strong></div>
+            <div><span>Kargo</span><strong id="checkoutShipping">0 TL</strong></div>
+            <div class="total"><span>Toplam</span><strong id="checkoutTotal">0 TL</strong></div>
+          </div>
+          <button class="primary-button full" type="submit" value="confirm">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            Siparişi tamamla
+          </button>
+          <button class="secondary-button full" id="cancelCheckout" type="button">Vazgeç</button>
+        </aside>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "p1",
+    "name": "Pulse Pro ANC Kablosuz Kulaklık",
+    "category": "Teknoloji",
+    "price": 4299,
+    "stock": 18
+  },
+  {
+    "id": "p2",
+    "name": "AeroBook 14 Hafif Dizüstü",
+    "category": "Teknoloji",
+    "price": 38990,
+    "stock": 9
+  },
+  {
+    "id": "p3",
+    "name": "Tempo X Akıllı Saat",
+    "category": "Teknoloji",
+    "price": 6490,
+    "stock": 24
+  },
+  {
+    "id": "p4",
+    "name": "Nordic Lounge Koltuk",
+    "category": "Ev Yaşam",
+    "price": 18490,
+    "stock": 6
+  },
+  {
+    "id": "p5",
+    "name": "Luma Seramik Masa Lambası",
+    "category": "Ev Yaşam",
+    "price": 2390,
+    "stock": 35
+  },
+  {
+    "id": "p6",
+    "name": "BrewMate Barista Kahve Seti",
+    "category": "Ev Yaşam",
+    "price": 7890,
+    "stock": 11
+  },
+  {
+    "id": "p7",
+    "name": "Orbit Günlük Spor Ayakkabı",
+    "category": "Moda",
+    "price": 3290,
+    "stock": 28
+  },
+  {
+    "id": "p8",
+    "name": "Atlas Şehir Sırt Çantası",
+    "category": "Moda",
+    "price": 2790,
+    "stock": 31
+  },
+  {
+    "id": "p9",
+    "name": "Silk Touch Bakım Kutusu",
+    "category": "Kozmetik",
+    "price": 1890,
+    "stock": 42
+  },
+  {
+    "id": "p10",
+    "name": "TrailMax Katlanır Bisiklet",
+    "category": "Spor",
+    "price": 21990,
+    "stock": 5
+  },
+  {
+    "id": "p11",
+    "name": "StudioFit Yoga Mat Seti",
+    "category": "Spor",
+    "price": 1490,
+    "stock": 50
+  },
+  {
+    "id": "p12",
+    "name": "ChefLine Döküm Tencere",
+    "category": "Mutfak",
+    "price": 3690,
+    "stock": 16
+  }
+]

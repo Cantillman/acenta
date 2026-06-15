@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ödeme Sonucu | NovaMart</title>
+    <meta name="description" content="NovaMart sipariş ve ödeme sonucu." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header" aria-label="Ana gezinme">
+        <a class="brand" href="./index.html" aria-label="NovaMart ana sayfa">
+          <span class="brand-mark">N</span>
+          <span>NovaMart</span>
+        </a>
+        <a class="secondary-button" href="./index.html">Mağazaya dön</a>
+      </header>
+
+      <main class="result-page">
+        <section class="result-card" aria-live="polite">
+          <p class="eyebrow" id="resultEyebrow">Ödeme sonucu</p>
+          <h1 id="resultTitle">Sipariş bilgisi yükleniyor.</h1>
+          <p id="resultMessage">Kısa bir kontrol yapıyoruz.</p>
+
+          <div class="result-summary" id="resultSummary"></div>
+
+          <div class="result-actions">
+            <a class="primary-button" href="./index.html">Alışverişe devam et</a>
+            <a class="secondary-button" href="mailto:destek@novamart.test">Destek al</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./payment-result.js"></script>
+  </body>
+</html>
